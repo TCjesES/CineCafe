@@ -1,0 +1,314 @@
+/**************************************************************
+* *
+* === INICIO: ESTILOS TEMPORALES DÍA DE MUERTOS ===        *
+* *
+* Para quitar este tema, simplemente borra todo el código   *
+* entre esta línea y la línea de "FIN".                     *
+* *
+**************************************************************/
+
+/* Importamos una fuente con temática de Día de Muertos desde Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap');
+
+/* --- COLORES PRINCIPALES --- */
+/* Reemplazamos el color 'teal' por un naranja cempasúchil y morado */
+
+/* Títulos y textos de acento que antes eran 'teal' */
+.text-teal-400, .text-teal-300 {
+  color: #ff9d00 !important; /* Naranja Cempasúchil */
+}
+
+/* Enlaces al pasar el mouse */
+a.hover\:text-teal-400:hover, a.hover\:text-teal-300:hover {
+  color: #ffc966 !important; /* Naranja más claro al pasar el mouse */
+}
+
+/* Botones y fondos de acento que antes eran 'teal' */
+.bg-teal-500 {
+  background-color: #8A2BE2 !important; /* Morado obispo */
+  color: #ffffff !important;
+}
+
+/* Botones al pasar el mouse */
+.hover\:bg-teal-600:hover {
+  background-color: #7B1FA2 !important; /* Morado más oscuro al pasar el mouse */
+}
+
+
+/* --- FUENTES TEMÁTICAS --- */
+/* Cambiamos la fuente de los títulos para darle un estilo más tradicional */
+
+h1, h2, h3, h4, .font-bold, .font-semibold {
+    font-family: 'Uncial+Antiqua', 'serif' !important;
+    letter-spacing: 0.05em; /* Añadimos un poco de espacio para legibilidad */
+}
+
+/* Mantenemos la fuente original para los textos largos para que sean fáciles de leer */
+p, span, label, input, .font-medium {
+    font-family: 'Inter', sans-serif !important;
+}
+
+
+/* --- DECORACIONES Y ANIMACIONES --- */
+
+/* 1. Banner de Papel Picado */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px; /* Altura del papel picado */
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNjAiPgo8ZGVmcz4KPHBhdHRlcm4gaWQ9InAiIHdpZHRoPSIyMDAiIGhlaWdodD0iNjAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgo8cGF0aCBkPSJNMCAwIEwyMDAgMCBMMjAwIDYwIEwwIDYwIFoiIGZpbGw9IiM4QTJCRTIiLz4KPHBhdGggZD0iTTEwMCA2MCBBMTAwIDM1IDAgMCAxIDI1IDM1IEwxNzUgMzUgQTEwMCAzNSAwIDAgMSAxMDAgNjAiIGZpbGw9IiMxMTEiLz4KPGNpcmNsZSBjeD0iNTAiIGN5PSIxNSIgcj0iMTAiIGZpbGw9IiMxMTEiLz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTUiIHI9IjEwIiBmaWxsPSIjMTExIi84Pgo8L3BhdHRlcm4+CjxwYXR0ZXJuIGlkPSJvIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjYwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHBhdGggZD0iTTAgMCBMMjAwIDAgTDIwMCA2MCBMMCA2MCBaIiBmaWxsPSIjZmY5ZDAwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9IjMwIiByPSIxNSIgZmlsbD0iIzExMSIvPgo8cGF0aCBkPSJNMCA1IEwxNSA1IEw3LjUgMjAgWiBNMzAgNSBMMzAgMjAgTDM3LjUgMTIuNSBaIiBmaWxsPSIjMTExIi8+CjxwYXRoIGQ9Ik0yMDAgNSBMMTg1IDUgTTE5Mi41IDIwIFogTTE3MCA1IEwxNzAgMjAgTTE2Mi41IDEyLjUgWiIgZmlsbD0iIzExMSIvPgo8L3BhdHRlcm4+CjwvZGVmcz4KPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCIgaGVpZ"');
+    background-size: 200px 60px;
+    z-index: 999; /* Detrás del modal, pero encima del resto */
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+/* 2. Efecto de Parpadeo de Velas */
+@keyframes flicker {
+  0%, 100% { box-shadow: 0 0 15px rgba(255, 157, 0, 0.2), 0 0 25px rgba(255, 157, 0, 0.1); }
+  50% { box-shadow: 0 0 20px rgba(255, 157, 0, 0.4), 0 0 35px rgba(255, 157, 0, 0.2); }
+}
+
+.bg-gray-800.rounded-xl.shadow-xl, .bg-gray-800.rounded-xl.shadow-lg {
+    animation: flicker 4s infinite alternate;
+    border: 1px solid rgba(255, 157, 0, 0.2);
+}
+
+/* 3. Animación de Pétalos de Cempasúchil (Más Cantidad) */
+@keyframes fall {
+  0% { top: -10%; opacity: 1; transform: translateX(0) rotate(0deg); }
+  10% { opacity: 1; }
+  100% { top: 110%; opacity: 0; transform: translateX(5vw) rotate(270deg); }
+}
+
+@keyframes fall-left {
+  0% { top: -10%; opacity: 1; transform: translateX(0) rotate(0deg); }
+  10% { opacity: 1; }
+  100% { top: 110%; opacity: 0; transform: translateX(-5vw) rotate(-270deg); }
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Creamos los pétalos usando pseudo-elementos de varios tags grandes */
+body::before, main::before, nav::before, footer::before,
+#home::before, #historias::before, #menu::before, #contacto::before,
+body::after, main::after, nav::after, footer::after,
+#home::after, #historias::after, #menu::after, #contacto::after {
+    content: ' ';
+    position: fixed;
+    width: 15px;
+    height: 15px;
+    background: #ff9d00;
+    border-radius: 70% 0;
+    top: -20px;
+    z-index: 1; /* Detrás del contenido pero sobre el fondo */
+    pointer-events: none;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    box-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+/* Asignamos animaciones y posiciones a cada pétalo */
+body::before { left: 5%; animation: fall 15s -2s infinite; }
+main::before { left: 15%; animation: fall-left 12s -5s infinite; }
+nav::before { left: 25%; animation: fall 18s -1s infinite; }
+footer::before { left: 35%; animation: fall-left 13s -7s infinite; }
+#home::before { left: 45%; animation: fall 11s -3s infinite; }
+#historias::before { left: 55%; animation: fall-left 16s -9s infinite; }
+#menu::before { left: 65%; animation: fall 14s -6s infinite; }
+#contacto::before { left: 75%; animation: fall-left 10s -10s infinite; }
+
+body::after { left: 10%; animation: fall-left 13s -4s infinite; transform: rotate(45deg); }
+main::after { left: 20%; animation: fall 17s -8s infinite; transform: rotate(60deg); }
+nav::after { left: 30%; animation: fall-left 11s -1s infinite; transform: rotate(15deg); }
+footer::after { left: 40%; animation: fall 19s -5s infinite; transform: rotate(30deg); }
+#home::after { left: 50%; animation: fall-left 12s -11s infinite; }
+#historias::after { left: 60%; animation: fall 15s -13s infinite; }
+#menu::after { left: 70%; animation: fall-left 13s -7s infinite; }
+#contacto::after { left: 80%; animation: fall 20s -15s infinite; }
+
+
+/* --- DETALLES ADICIONALES --- */
+
+/* Cambiamos el color del borde de las historias (antes era rosa) */
+.ring-pink-500 {
+  border-color: #ff9d00 !important; /* Naranja Cempasúchil */
+  border-width: 3px !important;
+}
+
+/* Decoración del pie de página */
+footer {
+    border-top: 3px dashed rgba(255, 157, 0, 0.5);
+    margin-top: 2rem;
+}
+
+
+/**************************************************************
+* *
+* === FIN: ESTILOS TEMPORALES DÍA DE MUERTOS ===          *
+* *
+**************************************************************/
+
+
+/* GENERAL */
+body {
+  font-family: 'Inter', sans-serif;
+  margin:0;
+  padding:0;
+  background-color:#111;
+  color:#eee;
+}
+
+/* WHATSAPP */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 50;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top:0;
+  width:100%;
+  background-color: rgba(17,17,17,0.9);
+  backdrop-filter: blur(8px);
+  padding: 1rem;
+  z-index: 100;
+}
+.nav-container {
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+}
+.nav-links-desktop {
+  display:flex;
+  gap: 1.5rem;
+}
+.nav-links-desktop a {
+  color:#eee;
+  text-decoration:none;
+  font-weight:500;
+}
+.nav-links-desktop a:hover {color:#0ee;}
+.nav-mobile-icons {display:flex; align-items:center; gap:1rem;}
+#mobile-menu-button span {
+  display:block;
+  width:25px; height:3px;
+  margin:4px 0;
+  background:#eee;
+}
+
+/* HERO */
+.hero-section {text-align:center; padding:6rem 1rem;}
+.hero-title {font-size:3rem; color:#0ee;}
+.hero-section p {font-size:1.2rem; color:#ccc;}
+
+/* STORIES */
+.stories-section {padding:2rem 1rem;}
+.stories-carousel {
+  display:flex; overflow-x:auto; gap:1rem; scroll-behavior:smooth;
+}
+.stories-carousel::-webkit-scrollbar {display:none;}
+.story {flex:0 0 auto; width:150px; cursor:pointer;}
+.story img {width:100%; border-radius:0.5rem;}
+
+
+/* CONTACTO */
+.contact-section {padding:3rem 1rem; text-align:center;}
+.contact-section form {display:flex; flex-direction:column; gap:1rem; max-w:400px; margin:auto;}
+.contact-section input, .contact-section button {
+  padding:0.75rem;
+  border:none;
+  border-radius:0.5rem;
+  font-size:1rem;
+}
+.contact-section button {
+  background:#0ee;
+  color:#111;
+  font-weight:600;
+  cursor:pointer;
+}
+.hidden {display:none;}
+
+
+/* INICIO: NUEVOS ESTILOS PARA EL MENÚ LATERAL
+*/
+
+/* Evita el scroll del body cuando el menú está abierto.
+  Esta clase se añade/quita con JavaScript.
+*/
+body.menu-open {
+    overflow: hidden;
+}
+
+/* Clase para mostrar el sidebar:
+  Quita la translación en X, moviéndolo a la vista.
+  La transición ya está definida en index.html con Tailwind
+  (transition-transform duration-300 ease-in-out)
+*/
+#mobile-menu-sidebar.open {
+    transform: translateX(0);
+}
+
+/*
+  Clase para mostrar el overlay:
+  Lo saca de 'hidden'.
+  Usamos 'display: block' en lugar de 'hidden' de Tailwind.
+*/
+#mobile-menu-overlay.open {
+    display: block;
+}
+
+/* El estado por defecto (oculto) está en el index.html:
+  - Sidebar: transform -translate-x-full
+  - Overlay: hidden
+*/
+
+/* =================================================================== */
+/* INICIO: (NUEVO) ESTILOS PARA MODAL DE ESCÁNER Y RULETA               */
+/* =================================================================== */
+
+/* Estilos para el lector QR */
+#qr-reader {
+    background: #1a202c; /* bg-gray-900 */
+    border: 4px dashed #4a5568; /* border-gray-600 */
+    position: relative;
+    /* Asegura que el contenedor mantenga la proporción */
+    width: 100%;
+    padding-top: 100%; /* Mantiene aspect-ratio 1:1 */
+    height: 0;
+}
+
+#qr-reader video,
+#qr-reader canvas {
+    /* Fuerza al video/canvas a llenar el contenedor */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover; /* Asegura que llene el espacio */
+    border-radius: 0.5rem; /* rounded-lg */
+}
+
+/* ESTILOS DE LA RULETA */
+#roulette-wheel {
+    /* 4 segmentos: 5%, 10%, Nada, Vuelve a tirar */
+    /* Colores basados en el tema (teal/green, red, amber) */
+    background: conic-gradient(
+        #14b8a6 0deg 90deg,     /* 5% OFF (Teal-500) */
+        #10b981 90deg 180deg,   /* 10% OFF (Green-600) */
+        #ef4444 180deg 270deg,  /* NADA (Red-500) */
+        #f59e0b 270deg 360deg   /* VUELVE A TIRAR (Amber-500) */
+    );
+    /* Transición para la animación de giro */
+    transition: transform 4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    position: relative;
+}

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+    <title>CineCafeHergal - Tu Nuevo Lugar Favorito</title>
+    <link rel="icon" href="assets/IMG_6790.PNG" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-900 text-gray-100">
+    <a href="https://wa.me/3312643640?text=¡Hola!%20Quiero%20más%20información." 
+        class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" 
+            alt="WhatsApp" class="w-14 h-14">
+    </a>
+
+    <!-- Navegación -->
+    <nav class="fixed top-0 left-0 right-0 z-[1000] bg-gray-900 bg-opacity-90 backdrop-filter backdrop-blur-lg p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold text-teal-400 hover:text-teal-300 transition-colors" data-lang="app-name">CineCafeHergal</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="text-lg font-medium text-gray-200 hover:text-teal-400 transition-colors" data-lang="nav-home">Inicio</a>
+                <a href="#historias" class="text-lg font-medium text-gray-200 hover:text-teal-400 transition-colors" data-lang="nav-stories">Historias</a>
+                <a href="#promociones" class="text-lg font-medium text-gray-200 hover:text-teal-400 transition-colors" data-lang="nav-promotions">Promociones</a>
+                <a href="#menu" class="text-lg font-medium text-gray-200 hover:text-teal-400 transition-colors" data-lang="nav-menu">Menú</a>
+                <a href="#contacto" class="text-lg font-medium text-gray-200 hover:text-teal-400 transition-colors" data-lang="nav-contact">Contacto</a>
+                <!-- Botón de traducción para escritorio con la bandera -->
+                <button id="translate-button" class="text-gray-200 hover:text-teal-400 transition-colors">
+                    <img id="flag-icon-desktop" src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_the_United_States.svg" alt="Bandera de USA" class="w-6 h-6 flag-icon">
+                </button>
+            </div>
+            <div class="flex items-center md:hidden">
+                <!-- Botón de traducción para móvil con la bandera -->
+                <button id="translate-button-mobile" class="text-gray-200 hover:text-teal-400 transition-colors mr-4">
+                    <img id="flag-icon-mobile" src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_the_United_States.svg" alt="Bandera de USA" class="w-8 h-8 flag-icon">
+                </button>
+                <button id="mobile-menu-button" class="text-gray-200 focus:outline-none z-[1003]">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Página de inicio (Home) -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center text-center p-4">
+            <!-- Video de fondo enlazado desde la carpeta 'assets' -->
+            <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+                <source src="assets/primero.mp4" type="video/mp4">
+                <p data-lang="video-unsupported">Tu navegador no soporta la etiqueta de video.</p>
+            </video>
+            <div class="absolute inset-0 bg-black opacity-60"></div>
+            <div class="relative z-10 max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-4 animate-fade-in-up" data-lang="app-title">CineCafeHergal</h1>
+                <p class="text-lg md:text-2xl text-gray-200 mb-8 animate-fade-in-up delay-100" data-lang="slogan">Disfruta de la mejor cocina tradicional con un toque moderno.</p>
+            </div>
+        </section>
+
+        <!-- Historias -->
+        <section id="historias" class="container mx-auto py-16 px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-100 mb-8" data-lang="stories-title">Nuestras Historias</h2>
+            <div class="relative flex items-center">
+                <button id="stories-prev" class="absolute left-0 z-10 p-2 text-white bg-gray-800 rounded-full shadow-lg transform -translate-x-1/2 hidden md:block">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                </button>
+                <div id="stories-container" class="stories-carousel flex overflow-x-auto w-full space-x-4 p-2 items-end">
+                    <!-- Historia con etiqueta "NUEVO" -->
+                    <div class="flex flex-col items-center space-y-1 text-center">
+                        <span class="text-xs font-semibold bg-pink-500 text-white px-2 py-0.5 rounded-full" data-lang="story-new">NUEVO</span>
+                        <div class="flex-shrink-0 w-24 h-24 sm:w-32 sm:h-32 rounded-full ring-2 ring-pink-500 p-1 flex items-center justify-center cursor-pointer transform transition-transform hover:scale-110" data-url="https://www.tiktok.com/@cine.cafe.hergal/video/7543685980193099016">
+                            <img src="assets/4.png" alt="Historia 3" loading="lazy" class="w-full h-full object-cover rounded-full">
+                        </div>
+                    </div>
+
+                    <div class="flex-shrink-0 w-24 h-24 sm:w-32 sm:h-32 rounded-full ring-2 ring-pink-500 p-1 flex items-center justify-center cursor-pointer transform transition-transform hover:scale-110" data-url="https://www.tiktok.com/@cine.cafe.hergal/video/7517038761839021319">
+                        <img src="assets/1.png" alt="Historia 1" loading="lazy" class="w-full h-full object-cover rounded-full">
+                    </div>
+                    <!-- Cambia data-url con el enlace a tu video de TikTok -->
+                    <div class="flex-shrink-0 w-24 h-24 sm:w-32 sm:h-32 rounded-full ring-2 ring-pink-500 p-1 flex items-center justify-center cursor-pointer transform transition-transform hover:scale-110" data-url="https://www.tiktok.com/@cine.cafe.hergal/video/7552692200799276296">
+                        <img src="assets/2.png" alt="Historia 2" loading="lazy" class="w-full h-full object-cover rounded-full">
+                    </div>
+                    <!-- Cambia data-url con el enlace a tu video de TikTok -->
+                    <div class="flex-shrink-0 w-24 h-24 sm:w-32 sm:h-32 rounded-full ring-2 ring-pink-500 p-1 flex items-center justify-center cursor-pointer transform transition-transform hover:scale-110" data-url="https://www.tiktok.com/@cine.cafe.hergal/video/7504399695817608455">
+                        <img src="assets/3.png" alt="Historia 3" loading="lazy" class="w-full h-full object-cover rounded-full">
+                    </div>
+
+                </div>
+                <button id="stories-next" class="absolute right-0 z-10 p-2 text-white bg-gray-800 rounded-full shadow-lg transform translate-x-1/2 hidden md:block">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- INICIO: Nueva Sección de Eventos y Promociones -->
+        <!-- =================================================================== -->
+        <section id="promociones" class="container mx-auto py-16 px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-100 mb-12" data-lang="promotions-title">Eventos y Promociones</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Promoción 1: Noches de Música -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl transform transition-transform duration-300 hover:scale-105 flex flex-col">
+                    <div class="relative">
+                        <!-- CUANDO TENGAS TU IMAGEN, REEMPLAZA LA URL DE ABAJO POR EJEMPLO: 'assets/musica.jpg' -->
+                        <img src="assets/486081087_642189565226750_1063745153723758479_n.jpg" alt="pantalla de cine"  loading="lazy" class="w-full h-56 object-cover">
+                        <span class="absolute top-4 left-4 bg-teal-500 text-white text-xs font-bold px-3 py-1 rounded-full" data-lang="promo-tag-music">Cine</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-semibold mb-2 text-teal-400" data-lang="promo-1-title">Funcion de Cine</h3>
+                        <p class="text-gray-300 text-sm mb-4 flex-grow" data-lang="promo-1-description">Disfruta de peliculas proyectadas. Las mejores peliculas para acompañar tus comidas.</p>
+                        <a href="#" class="promo-button mt-auto inline-block bg-gray-700 text-white py-2 px-6 rounded-full font-semibold text-sm hover:bg-gray-600 transition-colors text-center" data-lang="promo-button-info" data-promo-key="promo-1-title">Más Información</a>
+                    </div>
+                </div>
+                <!-- Promoción 2: 2x1 en Cafés -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl transform transition-transform duration-300 hover:scale-105 flex flex-col hidden">
+                     <div class="relative">
+                        <!-- CUANDO TENGAS TU IMAGEN, REEMPLAZA LA URL DE ABAJO POR EJEMPLO: 'assets/promo-cafe.jpg' -->
+                        <img src="https://placehold.co/600x400/1a202c/fbb6ce?text=2x1" alt="Dos tazas de café en promoción" class="w-full h-56 object-cover">
+                        <span class="absolute top-4 left-4 bg-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full" data-lang="promo-tag-offer">Promoción</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-semibold mb-2 text-teal-400" data-lang="promo-2-title">Martes de 2x1 en Cafés</h3>
+                        <p class="text-gray-300 text-sm mb-4 flex-grow" data-lang="promo-2-description">¡Invita a un amigo! Todos los martes, compra un café y llévate el segundo gratis. Válido en todas nuestras especialidades.</p>
+                        <a href="#" class="promo-button mt-auto inline-block bg-gray-700 text-white py-2 px-6 rounded-full font-semibold text-sm hover:bg-gray-600 transition-colors text-center" data-lang="promo-button-info" data-promo-key="promo-2-title">Más Información</a>
+                    </div>
+                </div>
+                <!-- Promoción 3: Brunch Dominical -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl transform transition-transform duration-300 hover:scale-105 flex flex-col hidden">
+                     <div class="relative">
+                        <!-- CUANDO TENGAS TU IMAGEN, REEMPLAZA LA URL DE ABAJO POR EJEMPLO: 'assets/brunch.jpg' -->
+                        <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?q=80&w=1910&auto=format&fit=crop" alt="Platillo de brunch dominical" class="w-full h-56 object-cover">
+                        <span class="absolute top-4 left-4 bg-yellow-500 text-gray-900 text-xs font-bold px-3 py-1 rounded-full" data-lang="promo-tag-special">Especial</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-semibold mb-2 text-teal-400" data-lang="promo-3-title">Brunch Dominical</h3>
+                        <p class="text-gray-300 text-sm mb-4 flex-grow" data-lang="promo-3-description">Termina la semana de la mejor manera. Nuestro menú especial de brunch está disponible de 10:00 a 14:00 cada domingo.</p>
+                        <a href="#" class="promo-button mt-auto inline-block bg-gray-700 text-white py-2 px-6 rounded-full font-semibold text-sm hover:bg-gray-600 transition-colors text-center" data-lang="promo-button-info" data-promo-key="promo-3-title">Más Información</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- =================================================================== -->
+        <!-- FIN: Nueva Sección de Eventos y Promociones -->
+        <!-- =================================================================== -->
+        
+        <!-- Destacados del Menú -->
+        <section class="container mx-auto py-16 px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-100 mb-12" data-lang="featured-dishes-title">Platillos Destacados</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Plato Destacado 1 -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl transform transition-transform duration-300 hover:scale-105">
+                    <img src="assets/imagen de pizza de p.png" alt="[Imagen de una pizza de pepperoni]" loading="lazy" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-2 text-teal-400" data-lang="featured-1-title">Pizza De Pepperoni</h3>
+                        <p class="text-gray-300 text-sm mb-4" data-lang="featured-1-description">Pizza artesanal con crujiente masa horneada a la perfección, cubierta con queso derretido y finas rebanadas de pepperoni ligeramente doradas, acompañada de un toque de especias italianas.</p>
+                        <a href="#menu" class="inline-block bg-teal-500 text-white py-2 px-6 rounded-full font-semibold text-sm hover:bg-teal-600 transition-colors" data-lang="view-menu-button">Ver menú completo</a>
+                    </div>
+                </div>
+                <!-- Plato Destacado 2 -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl transform transition-transform duration-300 hover:scale-105">
+                    <img src="assets/Chilaquiles Verdes P.png" alt="[Imagen de chilaquiles verdes con pollo y queso]" loading="lazy" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-2 text-teal-400" data-lang="featured-2-title">Chilaquiles Verdes Picantes</h3>
+                        <p class="text-gray-300 text-sm mb-4" data-lang="featured-2-description">Totopos de maíz bañados en salsa verde picante, coronados con crema fresca, queso rallado y cebolla morada, acompañados de pollo deshebrado y un toque de cilantro.</p>
+                        <a href="#menu" class="inline-block bg-teal-500 text-white py-2 px-6 rounded-full font-semibold text-sm hover:bg-teal-600 transition-colors" data-lang="view-menu-button">Ver menú completo</a>
+                    </div>
+                </div>
+                <!-- Plato Destacado 3 -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden shadow-xl transform transition-transform duration-300 hover:scale-105">
+                    <img src="assets/CHILAQUILES CHIPOTLE.png" alt="[Imagen de chilaquiles rojos con crema y queso]" loading="lazy" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-2 text-teal-400" data-lang="featured-3-title">Chilaquiles Rojas</h3>
+                        <p class="text-gray-300 text-sm mb-4" data-lang="featured-3-description">Totopos de maíz crujientes bañados en una salsa roja.</p>
+                        <a href="#menu" class="inline-block bg-teal-500 text-white py-2 px-6 rounded-full font-semibold text-sm hover:bg-teal-600 transition-colors" data-lang="view-menu-button">Ver menú completo</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nuestro menú -->
+        <section id="menu" class="container mx-auto py-16 px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-100 mb-12" data-lang="menu-title">Nuestro Menú</h2>
+            
+            <!-- Categoría: Entradas -->
+            <h3 class="text-3xl font-semibold text-center text-teal-400 mb-8" data-lang="snacks-category">Snacks</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Platillo 1 -->
+                <div class="bg-gray-800 rounded-xl shadow-lg p-6 flex flex-col items-center text-center">
+                    <img src="assets/imagen de boneless a.png" alt="[Imagen de boneless BBQ]" loading="lazy" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h4 class="text-xl font-semibold text-gray-200" data-lang="boneless-title">BONELESS</h4>
+                    <p class="text-sm text-gray-400 my-2" data-lang="boneless-description">Jugosos trozos de pechuga de pollo empanizados y dorados.</p>
+                    <span class="text-lg font-bold text-teal-500">$120 MXN</span>
+                </div>
+                <!-- Platillo 2 -->
+                <div class="bg-gray-800 rounded-xl shadow-lg p-6 flex flex-col items-center text-center">
+                    <img src="assets/imagen de hamburgues.png" alt="[Imagen de una hamburguesa tradicional con papas]" loading="lazy" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h4 class="text-xl font-semibold text-gray-200" data-lang="burger-title">Hamburguesa Tradicional</h4>
+                    <p class="text-sm text-gray-400 my-2" data-lang="burger-description">Clásica hamburguesa de carne jugosa cocinada al término ideal, servida en pan suave con lechuga fresca, jitomate, cebolla y queso derretido, acompañada de papas fritas doradas.</p>
+                    <span class="text-lg font-bold text-teal-500">$105 MXN</span>
+                </div>
+                <!-- Platillo 3 -->
+                <div class="bg-gray-800 rounded-xl shadow-lg p-6 flex flex-col items-center text-center">
+                    <img src="assets/imagen de tacos de g.png" alt="[Imagen de varios tacos de guisado]" loading="lazy" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h4 class="text-xl font-semibold text-gray-200" data-lang="tacos-title">Tacos De Guisado</h4>
+                    <p class="text-sm text-gray-400 my-2" data-lang="tacos-description">Suaves tortillas de maíz rellenas con guisos caseros tradicionales, servidos calientes y acompañados de salsa al gusto.</p>
+                    <span class="text-lg font-bold text-teal-500" data-lang="tacos-price">$20 MXN C/U</span>
+                </div>
+            </div>
+
+            <!-- Categoría: Platos Fuertes -->
+            <h3 class="text-3xl font-semibold text-center text-teal-400 mb-8" data-lang="main-dishes-category">Platos Fuertes</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Platillo 1 -->
+                <div class="bg-gray-800 rounded-xl shadow-lg p-6 flex flex-col items-center text-center">
+                    <img src="assets/crear una imagen par.png" alt="[Imagen de un filete de salmón con salsa de zarzamora]" loading="lazy" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h4 class="text-xl font-semibold text-gray-200" data-lang="salmon-title">Salmón crema zarzamora</h4>
+                    <p class="text-sm text-gray-400 my-2" data-lang="salmon-description">Filete de salmón sellado a la perfección, bañado en una delicada crema de zarzamora con un toque agridulce, acompañado de vegetales frescos al vapor.</p>
+                    <span class="text-lg font-bold text-teal-500">$220 MXN</span>
+                </div>
+                <!-- Platillo 2 -->
+                <div class="bg-gray-800 rounded-xl shadow-lg p-6 flex flex-col items-center text-center">
+                    <img src="assets/CHILES EN NOGADA.png" alt="[Imagen de chiles en nogada]" loading="lazy" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h4 class="text-xl font-semibold text-gray-200" data-lang="chiles-title">Chiles En Nogada</h4>
+                    <p class="text-sm text-gray-400 my-2" data-lang="chiles-description">Tradicionales chiles poblanos rellenos de un guiso de carne y frutos, cubiertos con suave nogada de nuez y decorados con granada fresca y perejil, un platillo típico de la gastronomía mexicana.</p>
+                    <span class="text-lg font-bold text-teal-500">$320 MXN</span>
+                </div>
+            </div>
+            
+            <!-- Categoría: Postres -->
+            <h3 class="text-3xl font-semibold text-center text-teal-400 mb-8" data-lang="desserts-category">Postres</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Postre 1 -->
+                <div class="bg-gray-800 rounded-xl shadow-lg p-6 flex flex-col items-center text-center">
+                    <img src="assets/rol de canela.png" alt="ROL DE CANELA" loading="lazy" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h4 class="text-xl font-semibold text-gray-200" data-lang="cinnamon-roll-title">Rol De Canela</h4>
+                    <p class="text-sm text-gray-400 my-2" data-lang="cinnamon-roll-description">Esponjoso pan recién horneado con un aromático relleno de canela y azúcar, glaseado con un toque dulce que se derrite en cada bocado.</p>
+                    <span class="text-lg font-bold text-teal-500">$55 MXN</span>
+                </div>
+            </div>
+            
+            <!-- Categoría: Bebidas -->
+            <h3 class="text-3xl font-semibold text-center text-teal-400 mb-8" data-lang="drinks-category">Bebidas</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Bebida 1 -->
+                <div class="bg-gray-800 rounded-xl shadow-lg p-6 flex flex-col items-center text-center">
+                    <img src="assets/Afogato.png" alt="Afogato" loading="lazy" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h4 class="text-xl font-semibold text-gray-200" data-lang="affogato-title">Afogato</h4>
+                    <p class="text-sm text-gray-400 my-2" data-lang="affogato-description">Helado de vainilla servido con café espresso frío, creando un refrescante contraste de sabores cremosos y amargos.</p>
+
+                    <span class="text-lg font-bold text-teal-500">$65 MXN</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Información y Contacto -->
+        <section id="contacto" class="container mx-auto py-16 px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-100 mb-12" data-lang="contact-title">Información y Contacto</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Formulario de Reservas -->
+                <div class="bg-gray-800 rounded-xl shadow-xl p-8">
+                    <h3 class="text-2xl font-semibold mb-6 text-teal-400 text-center" data-lang="reservations-form-title">Haz una Reserva</h3>
+                    <form id="reservationForm">
+                        <div class="mb-4">
+                            <label for="nombre" class="block text-sm font-medium text-gray-300 mb-2" data-lang="form-name-label">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" class="w-full p-3 bg-gray-700 rounded-lg text-white border-none focus:outline-none focus:ring-2 focus:ring-teal-500 transition-colors" placeholder="Ej: Juan Pérez" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="fecha" class="block text-sm font-medium text-gray-300 mb-2" data-lang="form-date-label">Fecha y Hora</label>
+                            <input type="datetime-local" id="fecha" name="fecha" class="w-full p-3 bg-gray-700 rounded-lg text-white border-none focus:outline-none focus:ring-2 focus:ring-teal-500 transition-colors" required>
+                        </div>
+                        <div class="mb-6">
+                            <label for="personas" class="block text-sm font-medium text-gray-300 mb-2" data-lang="form-people-label">Número de Personas</label>
+                            <input type="number" id="personas" name="personas" class="w-full p-3 bg-gray-700 rounded-lg text-white border-none focus:outline-none focus:ring-2 focus:ring-teal-500 transition-colors" placeholder="Ej: 4" required>
+                        </div>
+                        <button type="submit" class="w-full bg-teal-500 text-white font-semibold py-3 px-6 rounded-lg text-lg hover:bg-teal-600 transition-colors transform hover:scale-105 shadow-md" data-lang="reserve-button">Reservar Mesa</button>
+                    </form>
+                    <div id="confirmation-message" class="hidden mt-4 text-center p-4 bg-green-500 text-white rounded-lg">
+                        <span data-lang="confirmation-message">En breve nos estaremos comunicando con usted para confirmar la reservación.</span>
+                    </div>
+                </div>
+
+                <!-- Mapa y Horarios -->
+                <div class="space-y-8 text-center md:text-left">
+                    <div class="bg-gray-800 rounded-xl p-6 shadow-xl">
+                        <h3 class="text-2xl font-semibold text-teal-400 mb-4" data-lang="location-hours-title">Ubicación y Horarios</h3>
+                        <p class="text-gray-300 mb-2" data-lang="address">C. Francisco de Miranda 33, Centro, 45500 San Pedro Tlaqueplaque, Jal.</p>
+                        <p class="text-gray-300"><strong data-lang="phone-label">Teléfono:</strong>3312643640</p>
+                        <div class="relative w-full h-64 rounded-lg overflow-hidden shadow-lg mt-4">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3733.7585437066105!2d-103.31615352497968!3d20.638696480914813!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428b3d474dde7e7%3A0x41e23d77b81af18a!2sCine%20Caf%C3%A9%20y%20Desayunos%20Hergal!5e0!3m2!1ses!2smx!4v1759293883797!5m2!1ses!2smx"
+                                class="absolute top-0 left-0 w-full h-full"
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade"
+                                title="Ubicación de CineCafeHergal">
+                            </iframe>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-gray-300" data-lang="hours-weekdays"><strong data-lang="weekdays-label">Martes a Domingo:</strong> 09:00 - 22:00</p>
+                            <p class="text-gray-300" data-lang="hours-monday"><strong data-lang="monday-label">Lunes:</strong> Cerrado</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 rounded-xl p-6 shadow-xl">
+                        <h3 class="text-2xl font-semibold text-teal-400 mb-4 text-center" data-lang="social-media-title">Síguenos en Redes</h3>
+                        <div class="flex justify-center space-x-6">
+                            <!-- Enlace a Facebook con el ícono SVG de Facebook -->
+                            <a href="https://www.facebook.com/lacomederahergal/" target="_blank" class="text-gray-400 hover:text-teal-400 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.323-1.325z"/></svg>
+                            </a>
+                            <!-- Enlace a Instagram con el ícono SVG de Instagram -->
+                            <a href="https://www.instagram.com/CineCafeHergal" target="_blank" class="text-gray-400 hover:text-teal-400 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.772 1.668 4.92 4.92.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.252-1.668 4.772-4.92 4.92-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.772-1.668-4.92-4.92-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.148-3.252 1.668-4.772 4.92-4.92.21-.01.419-.018.628-.018zm0 1.517c-3.265 0-3.693.012-4.954.072-2.316.113-3.084.973-3.298 3.298-.06.195-.072.775-.072 4.954s.012 3.693.072 4.954c.214 2.325.982 3.185 3.298 3.298 1.261.06 1.689.072 4.954.072s3.693-.012 4.954-.072c2.316-.113 3.084-.973 3.298-3.298.06-1.261.072-1.689.072-4.954s-.012-3.693-.072-4.954c-.214-2.325-.982-3.185-3.298-3.298-1.261-.06-1.689-.072-4.954-.072zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 1.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5.725-4.225a.999.999 0 1 0 0-1.998.999.999 0 1 0 0 1.998z"/></svg>
+                            </a>
+                             <!-- Enlace a TikTok con el ícono SVG de TikTok -->
+                            <a href="https://www.tiktok.com/@cine.cafe.hergal" target="_blank" class="text-gray-400 hover:text-teal-400 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M12.35 2.12c.07-.37.35-.67.72-.73.4-.06.77.17.92.54 1.76 4.3 5.48 7.3 9.77 8.08.35.07.65.34.7.7.06.37-.17.74-.54.91-4.28 1.76-7.28 5.48-8.08 9.77-.07.35-.34.65-.7.7-.37.06-.74-.17-.91-.54-1.76-4.28-5.48-7.28-9.77-8.08-.35-.07-.65-.34-.7-.7-.06-.37.17-.74.54-.91 4.28-1.76 7.28-5.48 8.08-9.77z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-gray-950 text-gray-400 py-8 text-center">
+        <div class="container mx-auto">
+            <p data-lang="footer-text">&copy; 2024 CineCafeHergal. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- 
+      INICIO: Menú Lateral Móvil (NUEVA ESTRUCTURA)
+    -->
+    
+    <!-- Fondo oscuro (overlay) -->
+    <!-- Se muestra/oculta con JS añadiendo/quitando la clase 'open' -->
+    <div id="mobile-menu-overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-[1001] md:hidden"></div>
+
+    <!-- Contenedor del menú lateral -->
+    <!-- Se muestra/oculta con JS añadiendo/quitando la clase 'open' que activa el 'transform' -->
+    <div id="mobile-menu-sidebar" class="fixed top-0 left-0 h-full w-64 bg-gray-900 shadow-xl z-[1002] p-6 space-y-4
+                                         transform -translate-x-full transition-transform duration-300 ease-in-out
+                                         md:hidden overflow-y-auto">
+        
+        <!-- Encabezado del menú (con botón de cerrar) -->
+        <div class="flex justify-between items-center mb-4">
+            <span class="text-xl font-bold text-teal-400" data-lang="app-name">CineCafeHergal</span>
+            <button id="mobile-menu-close-button" class="text-gray-200 focus:outline-none">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Enlaces del menú -->
+        <a href="#home" class="block py-2 text-lg font-medium text-gray-200 hover:text-teal-400 transition-colors rounded-lg" data-lang="nav-home">Inicio</a>
+        <a href="#historias" class="block py-2 text-lg font-medium text-gray-200 hover:text-teal-400 transition-colors rounded-lg" data-lang="nav-stories">Historias</a>
+        <a href="#promociones" class="block py-2 text-lg font-medium text-gray-200 hover:text-teal-400 transition-colors rounded-lg" data-lang="nav-promotions">Promociones</a>
+        <a href="#menu" class="block py-2 text-lg font-medium text-gray-200 hover:text-teal-400 transition-colors rounded-lg" data-lang="nav-menu">Menú</a>
+        <a href="#contacto" class="block py-2 text-lg font-medium text-gray-200 hover:text-teal-400 transition-colors rounded-lg" data-lang="nav-contact">Contacto</a>
+        
+        <!-- NUEVO: Enlace para Escanear -->
+        <a href="#" id="scan-qr-button" class="flex items-center space-x-3 py-2 text-lg font-medium text-gray-200 hover:text-teal-400 transition-colors rounded-lg">
+            <svg class="w-6 h-6 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.5A.75.75 0 014.5 3.75h3.75a.75.75 0 01.75.75v3.75a.75.75 0 01-.75.75H4.5a.75.75 0 01-.75-.75V4.5zM3.75 15a.75.75 0 01.75-.75h3.75a.75.75 0 01.75.75v3.75a.75.75 0 01-.75.75H4.5a.75.75 0 01-.75-.75V15zM15 3.75a.75.75 0 01.75.75v3.75a.75.75 0 01-.75.75H11.25a.75.75 0 01-.75-.75V4.5a.75.75 0 01.75-.75H15zM15 15a.75.75 0 01.75.75v3.75a.75.75 0 01-.75.75H11.25a.75.75 0 01-.75-.75V15a.75.75 0 01.75-.75H15z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 6v.75M19.5 9.75v.75M19.5 13.5v.75M19.5 17.25v.75M15 6h.75M17.25 6h.75M15 9.75h.75M17.25 9.75h.75M15 13.5h.75M17.25 13.5h.75M15 17.25h.75M17.25 17.25h.75" />
+            </svg>
+            <span data-lang="nav-scan">Escanea</span>
+        </a>
+    </div>
+    <!-- FIN: Menú Lateral Móvil -->
+
+    <!-- =================================================================== -->
+    <!-- INICIO: NUEVOS MODALES (ESCÁNER Y RULETA) -->
+    <!-- =================================================================== -->
+
+    <!-- INICIO: MODAL ESCÁNER QR -->
+    <div id="qr-scanner-modal" class="hidden fixed inset-0 bg-black bg-opacity-75 z-[2000] flex items-center justify-center p-4">
+        <div class="bg-gray-800 rounded-xl shadow-xl p-6 w-full max-w-md mx-auto relative">
+            <!-- Botón de Cerrar -->
+            <button id="close-scanner-modal" class="absolute top-3 right-3 text-gray-400 hover:text-white z-10">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <h3 class="text-2xl font-semibold mb-4 text-teal-400 text-center" data-lang="scan-title">Escanear Código QR</h3>
+            
+            <!-- Contenedor del Lector QR -->
+            <div id="qr-reader" class="w-full rounded-lg overflow-hidden bg-gray-900" style="aspect-ratio: 1 / 1;">
+                <!-- El escáner se renderizará aquí -->
+            </div>
+            <div id="qr-scan-result" class="text-center text-gray-300 mt-4 h-6"></div>
+            
+            <!-- Fallback de input manual -->
+            <div class="mt-4">
+                <p class="text-center text-gray-400 text-sm mb-2" data-lang="scan-manual-fallback">O ingresa el código manualmente:</p>
+                <input type="text" id="manual-code-input" class="w-full p-3 bg-gray-700 rounded-lg text-white border-none focus:outline-none focus:ring-2 focus:ring-teal-500 transition-colors" placeholder="12002195">
+                <button id="manual-code-submit" class="w-full mt-2 bg-teal-500 text-white font-semibold py-2 px-6 rounded-lg hover:bg-teal-600 transition-colors" data-lang="scan-manual-submit">Verificar</button>
+            </div>
+        </div>
+    </div>
+    <!-- FIN: MODAL ESCÁNER QR -->
+
+    <!-- INICIO: MODAL RULETA -->
+    <div id="roulette-modal" class="hidden fixed inset-0 bg-black bg-opacity-75 z-[2000] flex items-center justify-center p-4">
+        <div class="bg-gray-800 rounded-xl shadow-xl p-6 w-full max-w-md mx-auto relative text-center">
+            <!-- Botón de Cerrar -->
+            <button id="close-roulette-modal" class="absolute top-3 right-3 text-gray-400 hover:text-white z-10">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <h3 class="text-2xl font-semibold mb-6 text-teal-400" data-lang="roulette-title">¡Gira y Gana!</h3>
+            
+            <!-- Ruleta -->
+            <div class="relative w-64 h-64 sm:w-80 sm:h-80 mx-auto mb-6">
+                <!-- Flecha/Indicador -->
+                <div class="absolute top-[-10px] left-1/2 -translate-x-1/2 z-10" style="width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 25px solid #f59e0b;"></div> <!-- color-amber-500 -->
+
+                <!-- Rueda giratoria -->
+                <div id="roulette-wheel" class="w-full h-full rounded-full overflow-hidden border-4 border-gray-600">
+                    <!-- Los segmentos se crean con CSS -->
+                </div>
+            </div>
+
+            <button id="spin-roulette-button" class="w-full bg-teal-500 text-white font-semibold py-3 px-6 rounded-lg text-lg hover:bg-teal-600 transition-colors transform hover:scale-105 shadow-md" data-lang="roulette-spin-button">¡GIRAR!</button>
+            
+            <div id="roulette-result" class="mt-6 text-2xl font-bold text-white h-8"></div>
+        </div>
+    </div>
+    <!-- FIN: MODAL RULETA -->
+
+
+    <!-- Scripts -->
+    <!-- NUEVO: Librería para escanear QR -->
+    <script src="https://unpkg.com/html5-qrcode/minified/html5-qrcode.min.js"></script>
+    <!-- Tu script principal (movido después de la librería) -->
+    <script src="script.js" defer></script>
+</body>
+</html>
